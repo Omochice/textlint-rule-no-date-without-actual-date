@@ -49,6 +49,23 @@ Via `.textlintrc`(Recommended)
 
 The fields `lang` and `markers` are needed.
 
+The optional `replace` field replaces the relative date word with the formatted actual date instead of keeping it as `今日(<actual-date>)`. It can be set at the top level or on each marker; a marker-level value takes precedence.
+
+```json
+{
+    "rules": {
+        "no-date-without-actual-date": {
+            "lang": "ja",
+            "replace": true,
+            "markers": [
+                { "str": "今日", "format": "MM/dd" },
+                { "str": "今週", "format": "MM/dd週", "convertToWeekStart": true, "replace": false }
+            ]
+        }
+    }
+}
+```
+
 `lang` is used for `Intl.Segmenter`. (see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/Segmenter)
 
 `markers` is used for calculate date by [`date-fns`](https://github.com/date-fns/date-fns). (see https://date-fns.org/docs/format)

@@ -6,6 +6,7 @@ export type Marker = {
   format: string;
   duration?: Duration;
   convertToWeekStart?: boolean;
+  replace?: boolean;
 };
 
 export type MatchedText = {
@@ -16,6 +17,7 @@ export type MatchedText = {
 export type Option = {
   markers: Marker[];
   lang: string;
+  replace?: boolean;
 };
 
 const isMarker = is.ObjectOf({
@@ -33,9 +35,11 @@ const isMarker = is.ObjectOf({
     }),
   ),
   convertToWeekStart: is.OptionalOf(is.Boolean),
+  replace: is.OptionalOf(is.Boolean),
 }) satisfies Predicate<Marker>;
 
 export const isOption = is.ObjectOf({
   lang: is.String,
   markers: is.ArrayOf(isMarker),
+  replace: is.OptionalOf(is.Boolean),
 }) satisfies Predicate<Option>;
